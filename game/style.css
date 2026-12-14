@@ -1,0 +1,20 @@
+/* Dawnlight Pier page shell: the canvas is the game, the page only frames it. */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #101c2e; }
+body {
+  min-height: 100vh; display: grid; place-items: center;
+  font-family: Georgia, "Times New Roman", serif; color: #f3e9d2;
+}
+#stage { position: relative; width: min(1280px, 100vw); }
+#water {
+  display: block; width: 100%; height: auto; aspect-ratio: 16 / 9;
+  border-radius: 10px; box-shadow: 0 24px 70px rgba(0, 0, 0, .55);
+  cursor: crosshair; touch-action: none; user-select: none;
+}
+#hint {
+  position: absolute; left: 50%; bottom: -34px; transform: translateX(-50%);
+  white-space: nowrap; font-size: 15px; letter-spacing: .02em; color: #cdbd97;
+}
+#hint b { color: #ffd98a; font-weight: 600; }
+@media (max-height: 780px) { #hint { display: none; } }
+#water:focus-visible { outline: 3px solid #ffd98a; outline-offset: 4px; }
